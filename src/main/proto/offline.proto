@@ -1,0 +1,44 @@
+syntax = "proto3";
+package offline;
+option java_multiple_files = true;
+option java_package = "com.uws.offline.grpc";
+
+service OfflineWallet {
+  rpc GetIssuer(OfflineIdentity) returns (OfflineIssuer);
+  rpc Allocate(OfflineFunding) returns (OfflineAllocation);
+  rpc Settle(OfflineRedemption) returns (OfflineReceipt);
+  rpc Revoke(OfflineRevocation) returns (OfflineAllocation);
+}
+
+message OfflineIdentity {
+  string user_id = 1;
+}
+message OfflineIssuer {
+  string public_key = 1;
+}
+message OfflineFunding {
+  string user_id = 1;
+  string request_id = 2;
+  int64 amount_paise = 3;
+  string public_key = 4;
+  string proof = 5;
+}
+message OfflineAllocation {
+  string allocation_id = 1;
+  int64 funded_paise = 2;
+  int64 redeem_before = 3;
+  string certificate = 4;
+  string status = 5;
+}
+message OfflineRedemption {
+  string submitted_by = 1;
+  string packet = 2;
+}
+message OfflineReceipt {
+  string voucher_id = 1;
+  string settled_at = 2;
+}
+message OfflineRevocation {
+  string user_id = 1;
+  string allocation_id = 2;
+}
